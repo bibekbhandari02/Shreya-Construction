@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy: #0b1d35;
+    --navy-mid: #0f2545;
+    --navy-light: #163260;
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --gold-pale: #fdf3dc;
+    --slate: #64748b;
+    --surface: #f8fafc;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #d4a843; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #b8902e; }
+
+/* ── Selection ─────────────────────────────────────────────────────── */
+::selection { background: #d4a84340; color: #0b1d35; }
+
+/* ── Utility classes ───────────────────────────────────────────────── */
+@layer utilities {
+  .text-gold    { color: #d4a843; }
+  .bg-navy      { background-color: #0b1d35; }
+  .bg-navy-mid  { background-color: #0f2545; }
+  .bg-navy-light{ background-color: #163260; }
+  .border-gold  { border-color: #d4a843; }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #d4a843 0%, #f0c96a 50%, #d4a843 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold gradient background */
+  .gradient-gold {
+    background: linear-gradient(135deg, #d4a843 0%, #f0c96a 100%);
+  }
+
+  /* Navy gradient background */
+  .gradient-navy {
+    background: linear-gradient(135deg, #0b1d35 0%, #163260 100%);
+  }
+
+  /* Glass card */
+  .glass {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* Subtle card shadow */
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .card-shadow-hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  /* Gold glow */
+  .glow-gold {
+    box-shadow: 0 0 24px rgba(212,168,67,0.35);
+  }
+
+  /* Section spacing */
+  .section { padding: 6rem 0; }
+  .section-sm { padding: 4rem 0; }
+}
+
+/* ── Animated underline for nav links ─────────────────────────────── */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #d4a843;
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  width: 100%;
+}
+
+/* ── Hero diagonal clip ────────────────────────────────────────────── */
+.hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+
+/* ── Lightbox ──────────────────────────────────────────────────────── */
+.yarl__container { background: rgba(5,10,20,0.97) !important; }
+
+/* ── Smooth image load ─────────────────────────────────────────────── */
+img { transition: opacity 0.3s ease; }
+
+/* ── Focus ring ────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #d4a843;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── NProgress top loading bar ─────────────────────────────────────── */
+#nprogress {
+  pointer-events: none;
+}
+#nprogress .bar {
+  background: linear-gradient(90deg, #d4a843, #f0c96a);
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  box-shadow: 0 0 8px #d4a843;
+}
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  box-shadow: 0 0 10px #f0c96a, 0 0 5px #f0c96a;
+  opacity: 1;
+  transform: rotate(3deg) translate(0, -4px);
+}
+
+/* ── Page transition wrapper ────────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
