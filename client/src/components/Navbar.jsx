@@ -55,7 +55,7 @@ export default function Navbar() {
                 Shreya Construction
               </p>
               <p className="text-[#d4a843] text-[10px] font-semibold tracking-[0.15em] uppercase leading-tight">
-                Pvt. Ltd. · प्रा. लि.
+                Pvt. Ltd.
               </p>
             </div>
           </Link>
@@ -84,13 +84,13 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {/* Phone — desktop only */}
             <a
-              href="tel:+977-9876543210"
+              href="tel:+977-9843011875"
               className="hidden lg:flex items-center gap-2 text-gray-400 hover:text-[#d4a843] text-[13px] transition-colors duration-200 group"
             >
               <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-[#d4a843]/10 transition-colors">
                 <FaPhone size={11} className="text-[#d4a843]" />
               </div>
-              <span>+977-9876543210</span>
+              <span>+977-9843011875</span>
             </a>
 
             {/* CTA button */}
@@ -159,11 +159,11 @@ export default function Navbar() {
 
               <div className="pt-4 mt-2 border-t border-white/[0.06] space-y-2">
                 <a
-                  href="tel:+977-9876543210"
+                  href="tel:+977-9843011875"
                   className="flex items-center gap-3 px-4 py-3 text-gray-300 text-sm rounded-xl hover:bg-white/5 transition-colors"
                 >
                   <FaPhone size={12} className="text-[#d4a843]" />
-                  +977-9876543210
+                  +977-9843011875
                 </a>
                 <Link
                   to="/contact"

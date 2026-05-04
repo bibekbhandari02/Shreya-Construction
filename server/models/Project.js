@@ -36,6 +36,48 @@ const projectSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    // ── PPMO / Tender Fields ──────────────────────────────────
+    contractNumber: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    tenderNumber: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    contractAmount: {
+      type: String,   // stored as string to support "NPR 1,23,45,678" formatting
+      trim: true,
+      default: '',
+    },
+    procuringEntity: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    contractorClass: {
+      type: String,
+      enum: ['Class A', 'Class B', 'Class C', 'Class D', ''],
+      default: '',
+    },
+    contractDate: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    completionDate: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    province: {
+      type: String,
+      enum: ['Province 1', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim', ''],
+      default: '',
+    },
+    // ─────────────────────────────────────────────────────────
     featured: {
       type: Boolean,
       default: false,

@@ -96,9 +96,9 @@ export default function Home() {
 
               {/* Description */}
               <motion.p {...fadeUp(0.26)} className="text-gray-400 text-[15px] mb-8 leading-relaxed max-w-xl">
-                Nepal's leading government tender specialist — delivering roads, bridges, and
-                buildings across all 7 provinces. PPMO Class A registered, DoR &amp; DoLIDAR
-                empanelled, with 500+ government projects completed.
+                Nepal's government tender specialist — delivering roads, bridges, and
+                buildings across Nepal. PPMO registered, DoR &amp; DoLIDAR
+                empanelled, with 60+ government projects completed.
               </motion.p>
 
               {/* CTAs */}
@@ -116,7 +116,7 @@ export default function Home() {
                 {[
                   'PPMO Class A Registered',
                   'DoR & DoLIDAR Empanelled',
-                  '500+ Gov Projects',
+                  '60+ Gov Projects',
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2 text-gray-400 text-[13px]">
                     <FaCheckCircle className="text-[#d4a843] shrink-0" size={12} />
@@ -147,9 +147,9 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { icon: FaRoad,     label: 'Roads',     count: '200+' },
-                    { icon: FaBuilding, label: 'Bridges',   count: '80+' },
-                    { icon: FaBuilding, label: 'Buildings', count: '150+' },
+                    { icon: FaRoad,     label: 'Roads',     count: '30+' },
+                    { icon: FaBuilding, label: 'Bridges',   count: '15+' },
+                    { icon: FaBuilding, label: 'Buildings', count: '20+' },
                   ].map(({ icon: Icon, label, count }) => (
                     <div key={label} className="bg-white/5 rounded-xl p-3 text-center">
                       <Icon className="text-[#d4a843] mx-auto mb-1.5" size={16} />
@@ -163,9 +163,9 @@ export default function Home() {
               {/* Stat cards row */}
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { num: '18+', label: 'Years', sub: 'Since 2005' },
-                  { num: '7',   label: 'Provinces', sub: 'All Nepal' },
-                  { num: '50+', label: 'Engineers', sub: 'Expert team' },
+                  { num: '7+',  label: 'Years',         sub: 'Since 2018' },
+                  { num: '7',   label: 'Provinces',     sub: 'All Nepal' },
+                  { num: '4+',  label: 'Engineers',     sub: 'Licensed' },
                 ].map((s) => (
                   <div key={s.label} className="glass rounded-xl p-4 text-center">
                     <p className="text-[#d4a843] font-black text-2xl leading-none">{s.num}</p>
@@ -311,7 +311,7 @@ export default function Home() {
                   { icon: FiShield,  title: 'Earthquake-Resistant Design', desc: 'All structures comply with NBC seismic zone IV standards.' },
                   { icon: FiAward,   title: 'PPMO & e-Bidding Expertise',  desc: "Deep knowledge of Nepal's public procurement rules and BOQ preparation." },
                   { icon: FiClock,   title: 'On-Time Delivery',            desc: 'Consistent track record of delivering projects on schedule.' },
-                  { icon: FiUsers,   title: 'Local Expert Engineers',      desc: '50+ skilled Nepali engineers across all 7 provinces.' },
+                  { icon: FiUsers,   title: 'Local Expert Engineers',      desc: '3 skilled Nepali engineers dedicated to every project.' },
                 ].map((item, i) => (
                   <motion.div
                     key={item.title}
@@ -346,10 +346,10 @@ export default function Home() {
               className="grid grid-cols-2 gap-4"
             >
               {[
-                { num: '18+',        label: 'Years in Nepal',   icon: '🏔️', sub: 'Since 2005' },
-                { num: '500+',       label: 'Gov Projects',     icon: '🏗️', sub: 'Completed' },
-                { num: 'रू २ अर्ब+', label: 'Delivered',        icon: '💰', sub: 'Total value' },
-                { num: '50+',        label: 'Engineers',        icon: '👷', sub: 'Expert team' },
+                { num: '7+',   label: 'Years in Nepal',  icon: '🏔️', sub: 'Since 2018' },
+                { num: '65+',  label: 'Gov Projects',    icon: '🏗️', sub: 'Completed' },
+                { num: '7',    label: 'Provinces',       icon: '�️', sub: 'All Nepal' },
+                { num: '3',    label: 'Engineers',       icon: '👷', sub: 'Core team' },
               ].map((item, i) => (
                 <motion.div
                   key={item.label}
@@ -468,10 +468,10 @@ export default function Home() {
                 Submit Inquiry
               </Link>
               <a
-                href="tel:+977-9876543210"
+                href="tel:+977-9843011875"
                 className="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-[#0b1d35]/25 text-[#0b1d35] font-bold rounded-xl hover:bg-[#0b1d35] hover:text-white hover:border-[#0b1d35] transition-all duration-200 text-sm"
               >
-                <FaPhone size={12} /> +977-9876543210
+                <FaPhone size={12} /> +977-9843011875
               </a>
             </div>
           </motion.div>

@@ -11,6 +11,9 @@ const STATUSES = ['Completed', 'Ongoing', 'Upcoming'];
 const emptyForm = {
   title: '', description: '', category: 'Road', location: '',
   completionYear: '', client: '', area: '', featured: false, status: 'Completed',
+  // PPMO fields
+  contractNumber: '', tenderNumber: '', contractAmount: '',
+  procuringEntity: '', contractorClass: '', contractDate: '', completionDate: '', province: '',
 };
 
 export default function AdminProjects() {
@@ -63,6 +66,15 @@ export default function AdminProjects() {
       area: project.area || '',
       featured: project.featured,
       status: project.status,
+      // PPMO fields
+      contractNumber: project.contractNumber || '',
+      tenderNumber: project.tenderNumber || '',
+      contractAmount: project.contractAmount || '',
+      procuringEntity: project.procuringEntity || '',
+      contractorClass: project.contractorClass || '',
+      contractDate: project.contractDate || '',
+      completionDate: project.completionDate || '',
+      province: project.province || '',
     });
     setFiles([]);
     setPreviews([]);
@@ -344,9 +356,9 @@ export default function AdminProjects() {
                       value={form.completionYear}
                       onChange={(e) => setForm((p) => ({ ...p, completionYear: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
-                      placeholder="2024"
-                      min="1990"
-                      max="2030"
+                      placeholder="e.g. 2081"
+                      min="2050"
+                      max="2100"
                     />
                   </div>
 
@@ -369,6 +381,107 @@ export default function AdminProjects() {
                       onChange={(e) => setForm((p) => ({ ...p, area: e.target.value }))}
                       className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
                       placeholder="e.g. 5,000 sq ft"
+                    />
+                  </div>
+
+                  {/* ── PPMO / Tender Details ── */}
+                  <div className="md:col-span-2">
+                    <div className="flex items-center gap-2 mb-3 mt-1">
+                      <div className="h-px flex-1 bg-gray-100" />
+                      <span className="text-xs font-bold text-[#c9a84c] uppercase tracking-widest">PPMO / Tender Details</span>
+                      <div className="h-px flex-1 bg-gray-100" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Tender No.</label>
+                    <input
+                      type="text"
+                      value={form.tenderNumber}
+                      onChange={(e) => setForm((p) => ({ ...p, tenderNumber: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. DOLIDAR/2080/001"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Contract No.</label>
+                    <input
+                      type="text"
+                      value={form.contractNumber}
+                      onChange={(e) => setForm((p) => ({ ...p, contractNumber: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. SC/2080/CNT/001"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Procuring Entity</label>
+                    <input
+                      type="text"
+                      value={form.procuringEntity}
+                      onChange={(e) => setForm((p) => ({ ...p, procuringEntity: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. Department of Local Infrastructure (DoLIDAR)"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Contract Amount (NPR)</label>
+                    <input
+                      type="text"
+                      value={form.contractAmount}
+                      onChange={(e) => setForm((p) => ({ ...p, contractAmount: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. NPR 1,23,45,678"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Contractor Class</label>
+                    <select
+                      value={form.contractorClass}
+                      onChange={(e) => setForm((p) => ({ ...p, contractorClass: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                    >
+                      <option value="">— Select —</option>
+                      {['Class A', 'Class B', 'Class C', 'Class D'].map((c) => <option key={c}>{c}</option>)}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                    <select
+                      value={form.province}
+                      onChange={(e) => setForm((p) => ({ ...p, province: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                    >
+                      <option value="">— Select —</option>
+                      {['Province 1', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'].map((p) => (
+                        <option key={p}>{p}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Contract Date</label>
+                    <input
+                      type="text"
+                      value={form.contractDate}
+                      onChange={(e) => setForm((p) => ({ ...p, contractDate: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. 2080-04-15 (BS) or 2023-07-31"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Completion Date</label>
+                    <input
+                      type="text"
+                      value={form.completionDate}
+                      onChange={(e) => setForm((p) => ({ ...p, completionDate: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#c9a84c]"
+                      placeholder="e.g. 2081-03-30 (BS) or 2024-06-13"
                     />
                   </div>
 

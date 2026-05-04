@@ -13,10 +13,9 @@ const values = [
 ];
 
 const team = [
-  { name: 'Rajesh Shrestha', role: 'Founder & CEO',        exp: '25+ years', color: 'from-[#0b1d35] to-[#163260]' },
-  { name: 'Priya Maharjan',  role: 'Chief Civil Engineer',  exp: '18+ years', color: 'from-[#163260] to-[#1e4080]' },
-  { name: 'Amit Thapa',      role: 'Project Director',      exp: '15+ years', color: 'from-[#0f2545] to-[#163260]' },
-  { name: 'Sunita Karki',    role: 'Head of Operations',    exp: '12+ years', color: 'from-[#0b1d35] to-[#0f2545]' },
+  { name: 'Dhurba Bahadur Shahi', role: 'CEO',                 exp: '7+ years', color: 'from-[#0b1d35] to-[#163260]' },
+  { name: 'Bikash Jadhari',       role: 'Chief Civil Engineer', exp: '5+ years', color: 'from-[#163260] to-[#1e4080]' },
+  { name: 'Bhim Bohora',          role: 'Site Engineer',        exp: '6+ years', color: 'from-[#0f2545] to-[#163260]' },
 ];
 
 const certifications = [
@@ -59,8 +58,8 @@ export default function About() {
             </h1>
             <p className="text-gray-300 text-lg leading-relaxed max-w-2xl">
               Shreya Construction Pvt. Ltd. has been Nepal's government infrastructure specialist
-              since 2005 — delivering roads, bridges, and buildings across all 7 provinces with
-              PPMO Class A registration and full NBC compliance.
+              since 2018 — delivering roads, bridges, and buildings across Nepal with
+              PPMO registration and full NBC compliance.
             </p>
           </motion.div>
         </div>
@@ -79,16 +78,16 @@ export default function About() {
             >
               <SectionTitle subtitle="हाम्रो यात्रा" title="From Vision to Reality" center={false} />
               <p className="text-slate-600 mb-4 leading-relaxed text-sm">
-                Founded in 2005 by Rajesh Shrestha, Shreya Construction began as a small contractor
-                in Buddhanagar, Kathmandu. With an unwavering commitment to quality and PPMO
-                compliance, we grew rapidly to become one of Nepal's most trusted government
-                infrastructure companies.
+                Shreya Construction Pvt. Ltd. began as a small contractor committed to quality
+                government infrastructure. With an unwavering focus on PPMO compliance and
+                engineering excellence, we grew to become one of Nepal's trusted government
+                infrastructure companies in Province 5 and Province 6.
               </p>
               <p className="text-slate-600 mb-8 leading-relaxed text-sm">
-                Today, we hold PPMO Class A registration and operate across all seven provinces of
-                Nepal with a team of 50+ engineers, having successfully delivered over 500 government
-                projects worth रू २ अर्ब+. Our portfolio spans highways and rural roads, RCC and
-                steel bridges, schools, hospitals, and government office buildings.
+                Today, we hold PPMO Class A registration and operate across Province 5 (Lumbini)
+                and Province 6 (Karnali) with a core team of 3 engineers, having successfully
+                delivered over 60 government projects. Our portfolio spans highways and rural roads,
+                RCC and steel bridges, schools, hospitals, and government office buildings.
               </p>
               <div className="space-y-3">
                 {certifications.map((item) => (
@@ -123,7 +122,7 @@ export default function About() {
                     },
                     {
                       title: 'Vision',
-                      text: "To be Nepal's most trusted government infrastructure contractor — recognized for PPMO excellence, NBC compliance, and transforming the nation's landscape across all 7 provinces.",
+                      text: "To be Nepal's most trusted government infrastructure contractor — recognized for PPMO excellence, NBC compliance, and transforming communities across Province 5 and Province 6.",
                     },
                     {
                       title: 'Our Promise',
@@ -150,17 +149,13 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="हाम्रो उपस्थिति"
-            title="We Build Across Nepal"
-            description="From the Himalayan foothills to the Terai plains — our government projects span every province of Nepal."
+            title="Where We Work"
+            description="Our government infrastructure projects are focused in Province 5 (Lumbini) and Province 6 (Karnali) — serving rural communities across the hills and Terai."
           />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl mx-auto">
             {[
-              { city: 'Kathmandu', icon: '🏙️', desc: 'Head Office' },
-              { city: 'Pokhara',   icon: '🏔️', desc: 'Gandaki Province' },
-              { city: 'Chitwan',   icon: '🌿', desc: 'Bagmati Province' },
-              { city: 'Birgunj',   icon: '🏭', desc: 'Madhesh Province' },
-              { city: 'Dharan',    icon: '🌄', desc: 'Koshi Province' },
-              { city: 'Butwal',    icon: '🏘️', desc: 'Lumbini Province' },
+              { city: 'Lumbini Province', icon: '🏘️', desc: 'Province 5 — Butwal & surrounding districts' },
+              { city: 'Karnali Province', icon: '🏔️', desc: 'Province 6 — Surkhet & surrounding districts' },
             ].map((loc, i) => (
               <motion.div
                 key={loc.city}
@@ -216,7 +211,7 @@ export default function About() {
             title="Leadership Team"
             description="Meet the experienced Nepali professionals who lead Shreya Construction's government infrastructure projects."
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {team.map((member, i) => (
               <motion.div
                 key={member.name}

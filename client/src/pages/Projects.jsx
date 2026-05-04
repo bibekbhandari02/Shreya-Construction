@@ -73,17 +73,17 @@ export default function Projects() {
               <span className="gradient-text">Across Nepal</span>
             </h1>
             <p className="text-gray-300 text-lg leading-relaxed max-w-2xl">
-              500+ completed government infrastructure projects — roads, bridges, buildings, and
-              more — delivered across all 7 provinces of Nepal with full PPMO compliance.
+              60+ completed government infrastructure projects — roads, bridges, buildings, and
+              more — delivered across Nepal with full PPMO compliance.
             </p>
 
             {/* Quick stats row */}
             <div className="flex flex-wrap gap-6 mt-8">
               {[
-                { label: 'Road Projects', value: '200+', icon: '🛣️' },
-                { label: 'Bridges Built', value: '80+', icon: '🌉' },
-                { label: 'Buildings', value: '150+', icon: '🏢' },
-                { label: 'Provinces', value: '7', icon: '🗺️' },
+                { label: 'Road Projects', value: '30+', icon: '🛣️' },
+                { label: 'Bridges Built', value: '15+', icon: '🌉' },
+                { label: 'Buildings',     value: '20+', icon: '🏢' },
+                { label: 'Provinces',     value: '2',   icon: '🗺️' },
               ].map((s) => (
                 <div key={s.label} className="flex items-center gap-2">
                   <span className="text-xl">{s.icon}</span>

@@ -17,15 +17,15 @@ const contactInfo = [
   {
     icon: FaPhone,
     title: 'Phone',
-    lines: ['+977-9876543210', '+977-01-4567890'],
-    href: 'tel:+977-9876543210',
+    lines: ['+977-9843011875', '+977-9858390431'],
+    href: 'tel:+977-9843011875',
     color: 'bg-green-500/10 text-green-400',
   },
   {
     icon: FaEnvelope,
     title: 'Email',
-    lines: ['info@shreyaconstruction.com.np', 'projects@shreyaconstruction.com.np'],
-    href: 'mailto:info@shreyaconstruction.com.np',
+    lines: ['shreyaconstruction62@gmail.com', 'shreyaconstruction2075@gmail.com'],
+    href: 'mailto:shreyaconstruction62@gmail.com',
     color: 'bg-[#d4a843]/10 text-[#d4a843]',
   },
   {
@@ -158,7 +158,7 @@ export default function Contact() {
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wa.me/9779876543210"
+                href="https://wa.me/9779843011875"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-[#25d366] text-white rounded-2xl p-5 hover:bg-[#20bd5a] transition-colors group"

@@ -68,8 +68,8 @@ export default function Footer() {
             </Link>
 
             <p className="text-[13px] leading-relaxed mb-6 max-w-xs text-gray-500">
-              Nepal's trusted government infrastructure contractor since 2005.
-              PPMO Class A registered, DoR &amp; DoLIDAR empanelled.
+              Nepal's trusted government infrastructure contractor since 2018.
+              PPMO registered, DoR &amp; DoLIDAR empanelled.
             </p>
 
             {/* Socials */}
@@ -145,16 +145,16 @@ export default function Footer() {
                 <div className="w-7 h-7 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
                   <FaPhone className="text-[#d4a843]" size={11} />
                 </div>
-                <a href="tel:+977-9876543210" className="text-[13px] text-gray-500 hover:text-[#d4a843] transition-colors">
-                  +977-9876543210
+                <a href="tel:+977-9843011875" className="text-[13px] text-gray-500 hover:text-[#d4a843] transition-colors">
+                  +977-9843011875
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-7 h-7 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
                   <FaEnvelope className="text-[#d4a843]" size={11} />
                 </div>
-                <a href="mailto:info@shreyaconstruction.com.np" className="text-[13px] text-gray-500 hover:text-[#d4a843] transition-colors break-all">
-                  info@shreyaconstruction.com.np
+                <a href="mailto:shreyaconstruction62@gmail.com" className="text-[13px] text-gray-500 hover:text-[#d4a843] transition-colors break-all">
+                  shreyaconstruction62@gmail.com
                 </a>
               </li>
             </ul>

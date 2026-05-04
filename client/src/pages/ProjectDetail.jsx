@@ -6,6 +6,7 @@ import 'yet-another-react-lightbox/styles.css';
 import {
   FaMapMarkerAlt, FaCalendarAlt, FaUser, FaRuler,
   FaArrowLeft, FaExpand, FaCheckCircle, FaPhone,
+  FaFileContract, FaBuilding, FaMoneyBillWave, FaHashtag,
 } from 'react-icons/fa';
 import { projectsAPI } from '../services/api';
 import { PageLoader } from '../components/LoadingSpinner';
@@ -248,6 +249,17 @@ export default function ProjectDetail() {
                       </div>
                     </div>
                   )}
+                  {project.province && (
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center shrink-0">
+                        <FaMapMarkerAlt className="text-teal-500" size={12} />
+                      </div>
+                      <div>
+                        <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Province</p>
+                        <p className="text-[#0b1d35] font-semibold text-sm">{project.province}</p>
+                      </div>
+                    </div>
+                  )}
                   {project.completionYear && (
                     <div className="flex items-start gap-3">
                       <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
@@ -283,9 +295,99 @@ export default function ProjectDetail() {
                   )}
                 </div>
 
+                {/* ── PPMO / Tender Details ── */}
+                {(project.contractNumber || project.tenderNumber || project.contractAmount ||
+                  project.procuringEntity || project.contractorClass || project.contractDate ||
+                  project.completionDate) && (
+                  <div className="mt-5 pt-5 border-t border-slate-100">
+                    <h4 className="text-[11px] font-bold text-[#d4a843] uppercase tracking-widest mb-4 flex items-center gap-1.5">
+                      <FaFileContract size={10} /> PPMO / Tender Details
+                    </h4>
+                    <div className="space-y-3">
+                      {project.tenderNumber && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
+                            <FaHashtag className="text-[#d4a843]" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Tender No.</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.tenderNumber}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.contractNumber && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
+                            <FaFileContract className="text-[#d4a843]" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Contract No.</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.contractNumber}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.procuringEntity && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
+                            <FaBuilding className="text-[#d4a843]" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Procuring Entity</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.procuringEntity}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.contractAmount && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
+                            <FaMoneyBillWave className="text-green-500" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Contract Amount</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.contractAmount}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.contractorClass && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-[#d4a843]/10 flex items-center justify-center shrink-0">
+                            <FaCheckCircle className="text-[#d4a843]" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Contractor Class</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.contractorClass}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.contractDate && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                            <FaCalendarAlt className="text-blue-400" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Contract Date</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.contractDate}</p>
+                          </div>
+                        </div>
+                      )}
+                      {project.completionDate && (
+                        <div className="flex items-start gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
+                            <FaCalendarAlt className="text-green-500" size={11} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Completion Date</p>
+                            <p className="text-[#0b1d35] font-semibold text-sm">{project.completionDate}</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {/* Compliance badges */}
                 <div className="mt-5 pt-5 border-t border-slate-100 space-y-2">
-                  {['NBC Compliant', 'PPMO Approved', 'Seismic Zone IV'].map((badge) => (
+                  {['NBC Compliant', 'PPMO Approved', 'DoLIDAR Registered'].map((badge) => (
                     <div key={badge} className="flex items-center gap-2 text-xs text-slate-600">
                       <FaCheckCircle className="text-[#d4a843] shrink-0" size={11} />
                       {badge}
@@ -302,10 +404,10 @@ export default function ProjectDetail() {
                     Start a Similar Project
                   </Link>
                   <a
-                    href="tel:+977-9876543210"
+                    href="tel:+977-9843011875"
                     className="flex items-center justify-center gap-2 w-full py-3 border border-slate-200 text-slate-700 font-semibold rounded-xl hover:border-[#d4a843] hover:text-[#d4a843] transition-all duration-200 text-sm"
                   >
-                    <FaPhone size={11} /> +977-9876543210
+                    <FaPhone size={11} /> +977-9843011875
                   </a>
                 </div>
               </motion.div>

@@ -100,8 +100,8 @@ export default function NotFound() {
           <div className="mt-8 flex items-center justify-center gap-2 text-slate-400 text-xs">
             <FaPhone size={10} className="text-[#d4a843]" />
             <span>Need help?</span>
-            <a href="tel:+977-9876543210" className="text-[#d4a843] font-semibold hover:underline">
-              +977-9876543210
+            <a href="tel:+977-9843011875" className="text-[#d4a843] font-semibold hover:underline">
+              +977-9843011875
             </a>
           </div>
         </motion.div>
